@@ -1,6 +1,7 @@
 import { asksOwnFolderSignInOn } from "@shared/accounts";
 import type { Card } from "@shared/cards";
 import * as m from "@shared/i18n/messages.generated";
+import { catalogEntry, isOneActiveProvider } from "@shared/providers";
 import {
   claudeOwnFolderCard,
   claudeOwnFolderCardId,
@@ -39,8 +40,8 @@ import {
 export type WaitingTask = { id: string; title: string; project: string | null };
 
 export type ClaudeAccountCardsOptions = {
-  /** That computer's own Claude accounts, each by its id on the home or its key there. */
-  accounts: () => readonly { id: string; label: string; enabled: boolean }[];
+  /** That computer's own Claude or one-active accounts, each by its id on the home or its key there. */
+  accounts: () => readonly { id: string; label: string; enabled: boolean; providerId?: string }[];
   /**
    * Where the computer is in a card's words ("on Mac mini"); absent for the
    * home, whose cards name no place.
@@ -83,7 +84,8 @@ export class ClaudeAccountCards {
     const where = this.options.where?.();
     const label = (id: string) => accounts.find((account) => account.id === id)?.label ?? id;
     for (const account of accounts) {
-      const legacy = this.asksToMove(account);
+      const oneActive = account.providerId ? isOneActiveProvider(account.providerId) : false;
+      const legacy = !oneActive && this.asksToMove(account);
       if (legacy && !this.askedToMove.has(account.id)) {
         this.askedToMove.add(account.id);
         const organization = this.options.organization(account.id);
@@ -101,7 +103,7 @@ export class ClaudeAccountCards {
           m.cardClaudeOwnFolderMoved(),
         );
       }
-      this.syncSwitch(account.id, account.enabled, label, where);
+      this.syncSwitch(account.id, account.enabled, label, where, account.providerId);
     }
     // An account removed since takes its cards with it.
     for (const id of [...this.askedToMove]) {
@@ -151,8 +153,15 @@ export class ClaudeAccountCards {
     enabled: boolean,
     label: (id: string) => string,
     where: string | undefined,
+    providerId?: string,
   ): void {
-    const waiting = enabled && this.options.spent(from) ? this.options.waitingOn(from) : [];
+    const oneActive = providerId !== undefined && isOneActiveProvider(providerId);
+    // For a one-active provider, a spent or paused account with waiting work
+    // offers another account; a signed-out active account keeps its Sign in card.
+    const needsSwitch = oneActive
+      ? this.options.spent(from) || !enabled
+      : enabled && this.options.spent(from);
+    const waiting = needsSwitch ? this.options.waitingOn(from) : [];
     if (waiting.length === 0) {
       if (this.offered.delete(from))
         this.options.cards.withdrawHostCard(
@@ -180,6 +189,9 @@ export class ClaudeAccountCards {
         to: { id: offer.to, label: label(offer.to) },
         tasks: offer.tasks,
         ...(where !== undefined ? { where } : {}),
+        ...(oneActive && providerId
+          ? { oneActive: { providerName: catalogEntry(providerId)?.name ?? providerId } }
+          : {}),
       }),
     );
   }
