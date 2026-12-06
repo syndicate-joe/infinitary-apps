@@ -699,6 +699,7 @@ public enum PhoneMessages {
     public static func `cardConsentUsesEvents`(`count`: Int, `integration`: String, `names`: String) -> String { PhoneWords.format("cardConsentUsesEvents", [`count`, `integration`, `names`]) }
     public static func `cardConsentUsesLine`(`integration`: String, `names`: String) -> String { PhoneWords.format("cardConsentUsesLine", [`integration`, `names`]) }
     public static func `cardConsentUsesWhy`(`why`: String) -> String { PhoneWords.format("cardConsentUsesWhy", [`why`]) }
+    public static func `cardCreditsKeepWaiting`() -> String { PhoneWords.format("cardCreditsKeepWaiting", []) }
     public static func `cardCrewmateAddFiles`() -> String { PhoneWords.format("cardCrewmateAddFiles", []) }
     public static func `cardCrewmateLog`() -> String { PhoneWords.format("cardCrewmateLog", []) }
     public static func `cardCrewmateSendFailed`() -> String { PhoneWords.format("cardCrewmateSendFailed", []) }
@@ -6886,6 +6887,7 @@ extension PhoneWords {
         "cardConsentUsesEvents": ["count", "integration", "names"],
         "cardConsentUsesLine": ["integration", "names"],
         "cardConsentUsesWhy": ["why"],
+        "cardCreditsKeepWaiting": [],
         "cardCrewmateAddFiles": [],
         "cardCrewmateLog": [],
         "cardCrewmateSendFailed": [],

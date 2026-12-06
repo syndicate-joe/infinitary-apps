@@ -23481,6 +23481,33 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Why, in its words: “${why}”`;
   }
+  function cardCreditsKeepWaiting() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `متابعة الانتظار`;
+      case "de":
+        return `Weiter warten`;
+      case "es":
+        return `Seguir esperando`;
+      case "fr":
+        return `Continuer d'attendre`;
+      case "ja":
+        return `このまま待つ`;
+      case "ko":
+        return `계속 기다리기`;
+      case "pt-BR":
+        return `Continuar esperando`;
+      case "zh-Hans":
+        return `继续等待`;
+      case "zh-Hant":
+        return `繼續等待`;
+      case "en-XA":
+        return `[Ķééþ ŵáîţîñĝ ~~~~]`;
+      case "ar-XB":
+        return `‮Keep waiting‬`;
+    }
+    return `Keep waiting`;
+  }
   function cardCrewmateAddFiles() {
     switch (currentLanguage()) {
       case "ar":
@@ -152596,6 +152623,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     cardConsentUsesEvents,
     cardConsentUsesLine,
     cardConsentUsesWhy,
+    cardCreditsKeepWaiting,
     cardCrewmateAddFiles,
     cardCrewmateLog,
     cardCrewmateSendFailed,
@@ -157549,6 +157577,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "cardConsentUsesEvents": ["count", "integration", "names"],
     "cardConsentUsesLine": ["integration", "names"],
     "cardConsentUsesWhy": ["why"],
+    "cardCreditsKeepWaiting": [],
     "cardCrewmateAddFiles": [],
     "cardCrewmateLog": [],
     "cardCrewmateSendFailed": [],
@@ -162136,6 +162165,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "restore-account",
     "move-flagship",
     "decline-move-back",
+    "decline-offer",
     "retry-firstmate",
     "try-again",
     "keep-going-on-credits",
