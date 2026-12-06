@@ -73,6 +73,7 @@ import {
   activateAddedOneActive,
   clearOneActivePinOnPause,
   migrateOneActivePins,
+  readOneActiveMigrated,
 } from "./oneActiveRegistry";
 import { authPathIn, enforceAuthFileMode, PiAccountBackend } from "./piAccountBackend";
 import type { AuthInteractionBridge, ResolvedProviderAuth } from "./piAuth";
@@ -1740,13 +1741,7 @@ export class AccountVault {
           version: REGISTRY_VERSION,
           accounts: raw.accounts.map(withReadableCutOff),
           pins: raw.pins && typeof raw.pins === "object" ? raw.pins : {},
-          ...(Array.isArray(raw.oneActiveMigrated)
-            ? {
-                oneActiveMigrated: raw.oneActiveMigrated.filter(
-                  (id): id is string => typeof id === "string",
-                ),
-              }
-            : {}),
+          ...readOneActiveMigrated(raw.oneActiveMigrated),
         };
       }
     } catch (error) {
